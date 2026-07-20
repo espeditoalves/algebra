@@ -1,0 +1,199 @@
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f6f7f9;
+  --text: #1c1e21;
+  --text-muted: #57606a;
+  --border: #e2e5e9;
+  --accent: #2f5fd6;
+  --accent-bg: #eef2fd;
+  --code-bg: #f0f1f3;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  --max-width: 860px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a;
+    --bg-alt: #1b1e24;
+    --text: #e6e8eb;
+    --text-muted: #a0a8b4;
+    --border: #2a2e37;
+    --accent: #7ea2ff;
+    --accent-bg: #1c2436;
+    --code-bg: #20242c;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 5rem;
+}
+
+header.site-header {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+}
+
+header.site-header h1 {
+  font-size: 1.5rem;
+  margin: 0 0 0.35rem;
+}
+
+header.site-header p {
+  color: var(--text-muted);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.back-link:hover { color: var(--accent); }
+
+.section-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 2.25rem 0 0.75rem;
+}
+.section-title:first-of-type { margin-top: 0; }
+
+.doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.doc-card {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  background: var(--bg-alt);
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.doc-card:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.doc-card .doc-title {
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+.doc-card .doc-desc {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+footer.site-footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Rendered markdown content */
+#content h1 {
+  font-size: 1.7rem;
+  margin-top: 0;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+}
+#content h2 {
+  font-size: 1.3rem;
+  margin-top: 2.25rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4rem;
+}
+#content h3 {
+  font-size: 1.08rem;
+  margin-top: 1.75rem;
+  color: var(--text);
+}
+#content p, #content li { color: var(--text); }
+#content blockquote {
+  margin: 1.25rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-bg);
+  color: var(--text-muted);
+  border-radius: 0 6px 6px 0;
+}
+#content blockquote p { margin: 0.3rem 0; }
+#content code {
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+#content pre {
+  background: var(--code-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+#content pre code { background: none; padding: 0; }
+#content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.25rem 0;
+  display: block;
+  overflow-x: auto;
+}
+#content th, #content td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.92rem;
+}
+#content th { background: var(--bg-alt); }
+#content hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+#content mjx-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+#content ul, #content ol {
+  padding-left: 1.4rem;
+}
+#content strong { color: var(--text); }
+#content em { color: var(--text); }
+
+.loading {
+  color: var(--text-muted);
+  font-style: italic;
+}

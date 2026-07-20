@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT0231 — Álgebra II</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@11/lib/marked.umd.min.js"></script>
+</head>
+<body>
+  <div class="page">
+    <a class="back-link" href="index.html">&larr; Voltar ao índice</a>
+    <div id="content"><p class="loading">Carregando…</p></div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const doc = params.get('doc');
+    const contentEl = document.getElementById('content');
+    if (!doc) {
+      contentEl.innerHTML = '<p class="loading">Nenhum documento especificado (parâmetro ?doc= ausente).</p>';
+    } else {
+      renderMarkdownInto(contentEl, doc);
+    }
+  </script>
+</body>
+</html>
